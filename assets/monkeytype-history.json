@@ -1,13 +1,13 @@
 {
   "user": "a3rean",
-  "generatedAt": "2026-12-01T07:14:20.483303+00:00",
+  "generatedAt": "2026-12-03T08:39:59.198552+00:00",
   "profile": {
     "name": "a3rean",
     "addedAt": 1643789634823,
     "typingStats": {
-      "completedTests": 3225,
-      "startedTests": 8333,
-      "timeTyping": 74290.31000000014
+      "completedTests": 3226,
+      "startedTests": 8334,
+      "timeTyping": 74320.32000000014
     },
     "personalBests": {
       "time": {
@@ -136,7 +136,7 @@
         "100": []
       }
     },
-    "xp": 722943,
+    "xp": 723996,
     "streak": 1,
     "maxStreak": 29,
     "isPremium": false,
@@ -153,14 +153,14 @@
       "time": {
         "15": {
           "english": {
-            "rank": 88904,
-            "count": 545745
+            "rank": 89036,
+            "count": 546335
           }
         },
         "60": {
           "english": {
-            "rank": 61738,
-            "count": 537453
+            "rank": 61818,
+            "count": 537993
           }
         }
       }
@@ -168,18 +168,6 @@
     "uid": "5BkkUGvDP0erNVChpn1Q6YUFWNz1",
     "testActivity": {
       "days": [
-        {
-          "date": "2025-11-26",
-          "count": 0,
-          "level": 0,
-          "row": 4
-        },
-        {
-          "date": "2025-11-27",
-          "count": 5,
-          "level": 3,
-          "row": 5
-        },
         {
           "date": "2025-11-28",
           "count": 1,
@@ -2393,11 +2381,21 @@
           "count": 0,
           "level": 0,
           "row": 3
+        },
+        {
+          "date": "2026-12-02",
+          "count": 1,
+          "level": 1,
+          "row": 4
+        },
+        {
+          "date": "2026-12-03",
+          "count": 0,
+          "level": 0,
+          "row": 5
         }
       ],
       "testsByDays": [
-        0,
-        5,
         1,
         2,
         0,
@@ -2766,9 +2764,11 @@
         0,
         0,
         0,
+        0,
+        1,
         0
       ],
-      "total": 210
+      "total": 206
     }
   }
 }
