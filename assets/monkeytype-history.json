@@ -1,6 +1,6 @@
 {
   "user": "a3rean",
-  "generatedAt": "2026-12-07T20:29:23.100090+00:00",
+  "generatedAt": "2026-12-08T19:17:31.618372+00:00",
   "profile": {
     "name": "a3rean",
     "addedAt": 1643789634823,
@@ -153,14 +153,14 @@
       "time": {
         "15": {
           "english": {
-            "rank": 89244,
-            "count": 547429
+            "rank": 89288,
+            "count": 547648
           }
         },
         "60": {
           "english": {
-            "rank": 61944,
-            "count": 539030
+            "rank": 61973,
+            "count": 539261
           }
         }
       }
@@ -168,12 +168,6 @@
     "uid": "5BkkUGvDP0erNVChpn1Q6YUFWNz1",
     "testActivity": {
       "days": [
-        {
-          "date": "2025-12-02",
-          "count": 1,
-          "level": 1,
-          "row": 3
-        },
         {
           "date": "2025-12-03",
           "count": 0,
@@ -2393,10 +2387,15 @@
           "count": 0,
           "level": 0,
           "row": 2
+        },
+        {
+          "date": "2026-12-08",
+          "count": 0,
+          "level": 0,
+          "row": 3
         }
       ],
       "testsByDays": [
-        1,
         0,
         0,
         0,
@@ -2766,9 +2765,10 @@
         0,
         0,
         0,
+        0,
         0
       ],
-      "total": 203
+      "total": 202
     }
   }
 }
