@@ -1,6 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 import { createCityLayout, parseCitySeed, createRng } from './city-3d-layout.js?v=20260624b';
 import { createGroundAgents, wrapX, AGENT_BOUND, AVENUE } from './city-3d-agents.js?v=20260626b';
+import { buildSpaceport } from './city-spaceport.js?v=20261210b';
 
 const canvas = document.getElementById('bg-city3d');
 const params = new URLSearchParams(window.location.search);
@@ -68,6 +69,7 @@ let weatherMaterial = null;
 let weatherParticles = [];
 let weatherCountScale = 1;
 let disposed = false;
+let spaceport = null;
 
 const fallbackSeed = () => {
   if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
@@ -207,6 +209,7 @@ function applyTheme(name) {
     material.color.copy(new THREE.Color(col.streetDark).lerp(new THREE.Color(col.bld4), mix));
   });
   scene.fog.color.set(col.bld1);
+  if (spaceport) spaceport.applyTheme(col);
   if (postMaterial) {
     postMaterial.uniforms.uTint.value.set(col.cyan);
   }
@@ -1122,6 +1125,7 @@ function buildPostProcess() {
       uHorizon: { value: 0.205 },
       uTime: { value: 0 },
       uTint: { value: new THREE.Color(palette.col.cyan) },
+      uWetness: { value: 0 },
     },
     vertexShader: `
       varying vec2 vUv;
@@ -1137,6 +1141,7 @@ function buildPostProcess() {
       uniform float uHorizon;
       uniform float uTime;
       uniform vec3 uTint;
+      uniform float uWetness;
       varying vec2 vUv;
 
       float bayer4(vec2 pixel) {
@@ -1169,6 +1174,17 @@ function buildPostProcess() {
 
       void main() {
         vec4 color = texture2D(tDiffuse, vUv);
+        // Broken pools confined to the foreground road, active only in rain.
+        if (uWetness > 0.0 && vUv.y < 0.17) {
+          vec2 cell = floor(vUv * vec2(34.0, 95.0));
+          float puddle = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+          float mask = smoothstep(0.52, 0.88, puddle)
+            * smoothstep(0.0, 0.025, vUv.y) * (1.0 - smoothstep(0.12, 0.17, vUv.y));
+          float ripple = sin(vUv.y * 680.0 + uTime * 2.0) * 0.002;
+          vec3 light = texture2D(tDiffuse, vec2(vUv.x + ripple, 0.25 - vUv.y * 0.65)).rgb;
+          float bright = max(light.r, max(light.g, light.b));
+          color.rgb += light * smoothstep(0.16, 0.48, bright) * mask * uWetness * 0.6;
+        }
         if (vUv.y < uHorizon) {
           float distanceToHorizon = uHorizon - vUv.y;
           float ripple = sin(vUv.y * uResolution.y * 0.32 + uTime * 1.7) / uResolution.x;
@@ -1207,6 +1223,7 @@ function resize() {
   camera.bottom = -VIEW_HEIGHT / 2;
   camera.updateProjectionMatrix();
   postMaterial.uniforms.uResolution.value.set(renderWidth, renderHeight);
+  if (spaceport) spaceport.resize(width);
   // Re-apply the mobile/desktop particle budget if the viewport crossed the breakpoint.
   const newScale = window.innerWidth < 700 ? 0.45 : 1;
   if (newScale !== weatherCountScale) {
@@ -1226,6 +1243,7 @@ function updateEnvironment() {
   const weatherFog = (WEATHER[weatherMode] && WEATHER[weatherMode].fog) || 0;
   // Clamp the total so fog mode + full night doesn't whiteout the foreground crowd.
   scene.fog.density = Math.min(0.014, 0.006 + 0.0014 + night * 0.0024 + weatherFog);
+  return solar;
 }
 
 function renderFrame(now) {
@@ -1256,7 +1274,8 @@ function renderFrame(now) {
   camera.position.y = 56 + pointerY * 1.7;
   camera.lookAt(pointerX * 1.2, 23 + pointerY * 0.8, 0);
 
-  updateEnvironment();
+  const solar = updateEnvironment();
+  if (spaceport) spaceport.update(delta, speed, solar);
   accentMaterials.forEach((material, index) => {
     material.emissiveIntensity = reducedMotion
       ? 1.35
@@ -1268,6 +1287,7 @@ function renderFrame(now) {
       : 0.83 + Math.sin(elapsed * 0.7 + index * 1.9) * 0.11;
   });
   postMaterial.uniforms.uTime.value = elapsed;
+  postMaterial.uniforms.uWetness.value = weatherMode === 'rain' ? 1 : 0;
 
   renderer.setRenderTarget(renderTarget);
   renderer.setClearColor(0x000000, 0);
@@ -1354,6 +1374,7 @@ async function init() {
   buildFlyers();
   buildGroundAgents();
   buildWeather();
+  spaceport = buildSpaceport({ scene, cityRoot, camera, seed, palette, reducedMotion });
   renderTarget = new THREE.WebGLRenderTarget(1, 1, {
     minFilter: THREE.NearestFilter,
     magFilter: THREE.NearestFilter,

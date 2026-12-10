@@ -56,6 +56,15 @@ Then visit <http://localhost:8000>.
 
 ## Controls
 
+The city includes an orbital elevator, cargo docking gantry, and two
+freighters. The towers scroll and wrap with the skyline, with the docking
+freighter staying aligned to its gantry. Clouds follow the visitor's local daylight, sunset, and night;
+selecting rain adds broken neon reflections to the foreground. HIDE reveals
+the full scene. The city speed slider also controls the spaceport's ships,
+cargo lift, and cloud drift. Reduced-motion mode keeps these elements still.
+Mobile screens use one freighter and one cloud layer. The Canvas 2D fallback
+retains the original skyline.
+
 - Click the left-side `[NN] LABEL` nav entries to switch terminal views.
 - Click `HIDE` (top-right) — or press `Esc` / `B` — to fade the terminal and
   reveal the full city background.
@@ -97,6 +106,21 @@ generates the hash). Terminal setup via `sudo` stores the hash in
 
 Admin auth runs entirely in the browser on a static site, so treat the password
 as a deterrent rather than bank-grade security.
+
+## Background checks
+
+With Node.js 24, run the dependency-free assertion scripts:
+
+```bash
+node scripts/test-city-3d-layout.mjs
+node scripts/test-city-3d-agents.mjs
+node scripts/test-window-frame.mjs
+node scripts/test-spaceport-state.mjs
+```
+
+For repeatable visual checks, use `?citySeed=424242`. Check the city with the
+terminal shown and hidden, at desktop and mobile sizes, and with different
+local times, phosphor themes, weather, and reduced-motion settings.
 
 ## Refresh GitHub history
 
