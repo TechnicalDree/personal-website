@@ -13,6 +13,20 @@ python3 -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
+## Deploy to Cloudflare Workers
+
+`wrangler.jsonc` declares this static site's assets so both production deploys
+(`npx wrangler deploy`) and preview uploads (`npx wrangler versions upload`)
+work from the repository root. No build command or Worker script is needed.
+`.assetsignore` limits uploads to `index.html` and `assets/`.
+
+To validate configuration without publishing, run:
+
+```bash
+npx wrangler deploy --dry-run
+npx wrangler versions upload --dry-run
+```
+
 ## Layout
 
 - `index.html` — markup, view templates (home / projects / about / experience /
