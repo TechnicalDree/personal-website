@@ -1,0 +1,5 @@
+# Deploy only the public website, not repository metadata or development files.
+/*
+!/index.html
+!/assets/
+**/.DS_Store
