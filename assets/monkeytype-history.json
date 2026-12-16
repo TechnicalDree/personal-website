@@ -1,6 +1,6 @@
 {
   "user": "a3rean",
-  "generatedAt": "2026-12-16T02:47:32.190722+00:00",
+  "generatedAt": "2026-12-16T17:46:01.820124+00:00",
   "profile": {
     "name": "a3rean",
     "addedAt": 1643789634823,
@@ -153,14 +153,14 @@
       "time": {
         "15": {
           "english": {
-            "rank": 89667,
-            "count": 549408
+            "rank": 89693,
+            "count": 549540
           }
         },
         "60": {
           "english": {
-            "rank": 62196,
-            "count": 540946
+            "rank": 62214,
+            "count": 541086
           }
         }
       }
